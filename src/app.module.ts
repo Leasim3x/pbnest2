@@ -1,19 +1,14 @@
-import { Module } from '@nestjs/common';
-import { TypeOrmModule } from '@nestjs/typeorm';
-import { User } from './users/users.entity';
+import { Module } from "@nestjs/common";
+import { ConfigModule } from "@nestjs/config";
+import { StripeModule } from "./stripe/stripe.module";
 
+//console.log('StripeModule: ', StripeModule);
 @Module({
   imports: [
-    TypeOrmModule.forRoot({
-      type: 'postgres',
-      host: 'ep-snowy-smoke-aapgx8ws-pooler.westus3.azure.neon.tech',
-      port: 5432,
-      username: 'neondb_owner',
-      password: 'npg_kJGl3wqI2cmP',
-      database: 'test1db',
-      entities: [User],
-      synchronize: true, // Solo en el caso de Desarrollo (dev)
+    ConfigModule.forRoot({
+      isGlobal: true, // Permite usar process.env en todo el proyecto
     }),
+    StripeModule,
   ],
 })
 export class AppModule { }
