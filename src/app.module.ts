@@ -1,6 +1,9 @@
 import { Module } from "@nestjs/common";
-import { ConfigModule } from "@nestjs/config";
-import { StripeModule } from "./stripe/stripe.module";
+import { ConfigModule, ConfigService } from "@nestjs/config";
+import { StripeModule } from "./stripe/stripe.module";;
+import { CustomerModule } from "./customer/customer.module";
+import { TypeOrmModule } from "@nestjs/typeorm";
+import { typeOrmConfig } from "./database/typeorm.config";
 
 //console.log('StripeModule: ', StripeModule);
 @Module({
@@ -8,6 +11,11 @@ import { StripeModule } from "./stripe/stripe.module";
     ConfigModule.forRoot({
       isGlobal: true, // Permite usar process.env en todo el proyecto
     }),
+    TypeOrmModule.forRootAsync({
+      useFactory: typeOrmConfig,
+      inject: [ConfigService],
+    }),
+    CustomerModule,
     StripeModule,
   ],
 })

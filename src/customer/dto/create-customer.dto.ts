@@ -1,12 +1,29 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsEmail, IsNotEmpty, } from 'class-validator';
+import { IsEmail, IsOptional, IsString } from 'class-validator';
 
 export class CreateCustomerDto {
-    @IsNotEmpty()
-    @ApiProperty({ example: 'Juan Pérez', description: 'Nombre del cliente' })
-    name: string;
+  @ApiProperty({ example: 'Juan Pérez' })
+  @IsString()
+  name: string;
 
-    @IsEmail()
-    @ApiProperty({ example: 'juan.perez@example.com', description: 'Correo electronico del cliente'})
-    email: string
+  @ApiProperty({ example: 'juanperez@example.com' })
+  @IsEmail()
+  email: string;
+
+  @ApiProperty({ example: '+5215551234567', required: false })
+  @IsOptional()
+  @IsString()
+  phone?: string;
+
+  @ApiProperty({ example: 'Av. Reforma 123', required: false })
+  @IsOptional()
+  address_line1?: string;
+
+  @ApiProperty({ example: 'Ciudad de México', required: false })
+  @IsOptional()
+  city?: string;
+
+  @ApiProperty({ example: 'MX', required: false })
+  @IsOptional()
+  country?: string;
 }

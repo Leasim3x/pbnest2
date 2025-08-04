@@ -1,5 +1,5 @@
 import { Injectable, InternalServerErrorException } from '@nestjs/common';
-import { StripeAccountSummaryDto } from 'src/customer/dto/stripe-account-summary.dto';
+import { StripeAccountSummaryDto } from 'src/stripe/dto/stripe-account-summary.dto';
 import Stripe from 'stripe';
 
 @Injectable()
